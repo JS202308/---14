@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<h1>Всі квитки</h1>
+<table>
+    <tr><th>ID</th><th>Користувач</th><th>Захід</th><th>Ціна</th></tr>
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t[0] }}</td>
+        <td>{{ t[1] }}</td>
+        <td>{{ t[2] }}</td>
+        <td>{{ t[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+
+<h2>Користувачі, які купили квитки дорожче 500 грн</h2>
+<ul>
+    {% for u in rich_users %}
+        <li>{{ u[0] }}</li>
+    {% else %}
+        <li>Немає таких користувачів</li>
+    {% endfor %}
+</ul>
+{% endblock %}

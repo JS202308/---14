@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Додати{% endblock %}
+{% block content %}
+
+<h2>Додати</h2>
+
+<button onclick="showForm('user')">Користувача</button>
+<button onclick="showForm('event')">Захід</button>
+<button onclick="showForm('ticket')">Квиток</button>
+
+<div id="user-form" style="display:none; margin-top:20px;">
+    <form method="post" action="{{ url_for('add_user') }}">
+        Ім'я: <input type="text" name="name" required>
+        <button type="submit">Додати користувача</button>
+    </form>
+</div>
+
+<div id="event-form" style="display:none; margin-top:20px;">
+    <form method="post" action="{{ url_for('add_event') }}">
+        Назва заходу: <input type="text" name="title" required>
+        <button type="submit">Додати захід</button>
+    </form>
+</div>
+
+<div id="ticket-form" style="display:none; margin-top:20px;">
+    <form method="post" action="{{ url_for('add_ticket') }}">
+        Користувач: 
+        <select name="user_id" required>
+            {% for user in users %}
+            <option value="{{ user.id }}">{{ user.name }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        Захід: 
+        <select name="event_id" required>
+            {% for event in events %}
+            <option value="{{ event.id }}">{{ event.title }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        Ціна: <input type="number" name="price" step="0.01" required><br><br>
+
+        <button type="submit">Додати квиток</button>
+    </form>
+</div>
+
+<script>
+function showForm(formName) {
+    document.getElementById('user-form').style.display = 'none';
+    document.getElementById('event-form').style.display = 'none';
+    document.getElementById('ticket-form').style.display = 'none';
+
+    document.getElementById(formName + '-form').style.display = 'block';
+}
+// Показываем форму добавления пользователя по умолчанию
+showForm('user');
+</script>
+
+{% endblock %}
